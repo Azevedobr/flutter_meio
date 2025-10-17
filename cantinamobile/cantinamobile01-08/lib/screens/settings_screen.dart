@@ -5,6 +5,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
 import '../theme/app_theme.dart';
 import '../utils/responsive.dart';
+import '../utils/overflow_config.dart';
 import '../providers/app_provider.dart';
 import 'change_password_screen.dart';
 
@@ -42,7 +43,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               _buildHeader(context),
               Expanded(
                 child: SingleChildScrollView(
-                  padding: Responsive.paddingHorizontal(context, 6.4),
+                  padding: OverflowConfig.responsivePadding(context),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -65,7 +66,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           ),
                         ],
                       ),
-                      const SizedBox(height: 24),
+                      SizedBox(height: Responsive.isSmallDevice(context) ? 16 : 24),
                       _buildSection(
                         appProvider.translate('preferences'),
                         appProvider.translate('preferences_desc'),
@@ -79,7 +80,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
                         ],
                       ),
-                      const SizedBox(height: 24),
+                      SizedBox(height: Responsive.isSmallDevice(context) ? 16 : 24),
                       _buildSection(
                         appProvider.translate('about'),
                         appProvider.translate('about_desc'),
@@ -119,7 +120,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final appProvider = Provider.of<AppProvider>(context, listen: false);
     
     return Padding(
-      padding: const EdgeInsets.all(20),
+      padding: OverflowConfig.responsivePadding(context),
       child: Row(
         children: [
           IconButton(
@@ -133,7 +134,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           Text(
             appProvider.translate('settings'),
             style: GoogleFonts.poppins(
-              fontSize: Responsive.sp(context, 20),
+              fontSize: Responsive.sp(context, 18).clamp(16.0, 20.0),
               fontWeight: FontWeight.bold,
               color: Colors.white,
             ),
@@ -152,20 +153,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
         Text(
           title,
           style: GoogleFonts.poppins(
-            fontSize: 18,
+            fontSize: Responsive.sp(context, 16).clamp(14.0, 18.0),
             fontWeight: FontWeight.bold,
             color: Colors.white,
           ),
         ).animate().fadeIn().slideY(begin: 0.3),
-        const SizedBox(height: 4),
+        SizedBox(height: Responsive.isSmallDevice(context) ? 2 : 4),
         Text(
           subtitle,
           style: GoogleFonts.poppins(
-            fontSize: 14,
+            fontSize: Responsive.sp(context, 12).clamp(11.0, 14.0),
             color: Colors.white.withOpacity(0.7),
           ),
         ).animate().fadeIn(delay: 100.ms).slideY(begin: 0.3),
-        const SizedBox(height: 16),
+        SizedBox(height: Responsive.isSmallDevice(context) ? 12 : 16),
         ...children,
       ],
     );
@@ -238,9 +239,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Widget _buildActionTile(String title, String subtitle, IconData icon, VoidCallback onTap) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: EdgeInsets.only(bottom: Responsive.isSmallDevice(context) ? 8 : 12),
       child: ListTile(
-        contentPadding: const EdgeInsets.all(16),
+        contentPadding: EdgeInsets.all(Responsive.isSmallDevice(context) ? 12 : 16),
         tileColor: AppTheme.surfaceColor,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         leading: Container(
@@ -258,7 +259,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         title: Text(
           title,
           style: GoogleFonts.poppins(
-            fontSize: 16,
+            fontSize: Responsive.sp(context, 14).clamp(12.0, 16.0),
             fontWeight: FontWeight.w600,
             color: Colors.white,
           ),
@@ -266,7 +267,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         subtitle: Text(
           subtitle,
           style: GoogleFonts.poppins(
-            fontSize: 13,
+            fontSize: Responsive.sp(context, 11).clamp(10.0, 13.0),
             color: Colors.white.withOpacity(0.6),
           ),
         ),
@@ -282,9 +283,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Widget _buildSelectTile(String title, String value, IconData icon, VoidCallback onTap) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: EdgeInsets.only(bottom: Responsive.isSmallDevice(context) ? 8 : 12),
       child: ListTile(
-        contentPadding: const EdgeInsets.all(16),
+        contentPadding: EdgeInsets.all(Responsive.isSmallDevice(context) ? 12 : 16),
         tileColor: AppTheme.surfaceColor,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         leading: Container(
@@ -302,7 +303,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         title: Text(
           title,
           style: GoogleFonts.poppins(
-            fontSize: 16,
+            fontSize: Responsive.sp(context, 14).clamp(12.0, 16.0),
             fontWeight: FontWeight.w600,
             color: Colors.white,
           ),
@@ -310,7 +311,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         subtitle: Text(
           value,
           style: GoogleFonts.poppins(
-            fontSize: 13,
+            fontSize: Responsive.sp(context, 11).clamp(10.0, 13.0),
             color: AppTheme.primaryColor,
           ),
         ),

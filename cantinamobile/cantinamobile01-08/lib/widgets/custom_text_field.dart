@@ -42,7 +42,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
           widget.label,
           style: TextStyle(
             color: Colors.white,
-            fontSize: Responsive.sp(context, 16),
+            fontSize: Responsive.sp(context, 14).clamp(12.0, 16.0),
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -65,7 +65,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
             enabled: widget.enabled,
             style: TextStyle(
               color: widget.enabled ? Colors.white : Colors.white.withOpacity(0.6),
-              fontSize: Responsive.sp(context, 16),
+              fontSize: Responsive.sp(context, 14).clamp(12.0, 16.0),
             ),
             validator: widget.validator,
             onChanged: widget.onChanged,
@@ -119,7 +119,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
                 borderRadius: BorderRadius.circular(16),
                 borderSide: BorderSide.none,
               ),
-              contentPadding: const EdgeInsets.all(20),
+              contentPadding: EdgeInsets.all(Responsive.isSmallDevice(context) ? 16 : 20),
             ),
           ),
         ),

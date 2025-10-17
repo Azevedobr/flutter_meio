@@ -16,12 +16,14 @@ class Responsive {
   
   // Tamanho de fonte responsivo
   static double sp(BuildContext context, double size) {
-    return size * (width(context) / 375); // 375 é a largura base do iPhone
+    final screenWidth = width(context);
+    final scale = screenWidth / 375; // 375 é a largura base do iPhone
+    return (size * scale).clamp(size * 0.8, size * 1.2); // Limita a variação
   }
   
   // Verifica se é um dispositivo pequeno
   static bool isSmallDevice(BuildContext context) {
-    return width(context) < 350;
+    return width(context) < 360 || height(context) < 640;
   }
   
   // Verifica se é um dispositivo médio

@@ -21,12 +21,14 @@ import 'screens/privacy_screen.dart';
 import 'models/cart_item.dart';
 import 'utils/responsive.dart';
 import 'utils/mobile_config.dart';
+import 'utils/overflow_config.dart';
 import 'providers/app_provider.dart';
 import 'services/api_service.dart';
 import 'services/auth_service.dart';
 import 'models/user.dart';
 
 void main() {
+  OverflowConfig.setupGlobalOverflowHandling();
   runApp(
     ChangeNotifierProvider(
       create: (context) => AppProvider(),
@@ -59,7 +61,6 @@ class FiebFoodApp extends StatelessWidget {
             '/history': (context) => const HistoryScreen(),
             '/orders': (context) => const OrdersScreen(),
             '/payments': (context) => const PaymentsScreen(),
-
             '/settings': (context) => const SettingsScreen(),
             '/change-password': (context) => const ChangePasswordScreen(),
             '/terms': (context) => const TermsScreen(),
@@ -91,7 +92,7 @@ class SplashScreen extends StatelessWidget {
         ),
         child: SafeArea(
           child: Padding(
-            padding: Responsive.paddingHorizontal(context, 6.4),
+            padding: OverflowConfig.responsivePadding(context),
             child: Column(
               children: [
                 const Spacer(),
@@ -109,15 +110,15 @@ class SplashScreen extends StatelessWidget {
                   ),
                   child: Image.asset(
                     'assets/images/tcc.png',
-                    height: MediaQuery.of(context).size.height * 0.25,
+                    height: Responsive.hp(context, 20),
                     fit: BoxFit.contain,
                   ),
                 ).animate().scale(duration: 800.ms, curve: Curves.elasticOut),
-                const SizedBox(height: 40),
+                SizedBox(height: Responsive.isSmallDevice(context) ? 30 : 40),
                 Text(
                   'FiebFood',
                   style: GoogleFonts.poppins(
-                    fontSize: MediaQuery.of(context).size.width * 0.1,
+                    fontSize: Responsive.sp(context, 32),
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
                     letterSpacing: 2,
@@ -130,7 +131,7 @@ class SplashScreen extends StatelessWidget {
                     'Transforme seu pedido saudável\nEncontrando os melhores produtos na nossa loja',
                     textAlign: TextAlign.center,
                     style: GoogleFonts.poppins(
-                      fontSize: MediaQuery.of(context).size.width * 0.04,
+                      fontSize: Responsive.sp(context, 14),
                       color: Colors.white.withOpacity(0.8),
                       height: 1.5,
                     ),
@@ -155,7 +156,7 @@ class SplashScreen extends StatelessWidget {
                     ).animate().fadeIn(delay: 1200.ms).slideY(begin: 0.3),
                   ],
                 ),
-                const SizedBox(height: 40),
+                SizedBox(height: Responsive.isSmallDevice(context) ? 30 : 40),
               ],
             ),
           ),
@@ -201,14 +202,14 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
+            padding: OverflowConfig.responsivePadding(context),
             child: SingleChildScrollView(
               child: Form(
                 key: _formKey,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SizedBox(height: 40),
+                    SizedBox(height: Responsive.isSmallDevice(context) ? 20 : 40),
                     IconButton(
                       onPressed: () => Navigator.pop(context),
                       icon: const FaIcon(FontAwesomeIcons.arrowLeft, color: Colors.white),
@@ -217,7 +218,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     Text(
                       'Bem-vindo\nde volta!',
                       style: GoogleFonts.poppins(
-                        fontSize: 36,
+                        fontSize: Responsive.sp(context, 28),
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
                         height: 1.2,
@@ -227,11 +228,11 @@ class _LoginScreenState extends State<LoginScreen> {
                     Text(
                       'Entre com sua conta para continuar',
                       style: GoogleFonts.poppins(
-                        fontSize: 16,
+                        fontSize: Responsive.sp(context, 14),
                         color: Colors.white.withOpacity(0.7),
                       ),
                     ).animate().fadeIn(delay: 400.ms).slideY(begin: 0.3),
-                    const SizedBox(height: 40),
+                    SizedBox(height: Responsive.isSmallDevice(context) ? 30 : 40),
                     CustomTextField(
                       controller: _emailController,
                       label: 'E-mail',
@@ -240,7 +241,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       prefixIcon: FontAwesomeIcons.envelope,
                       validator: Validators.email,
                     ).animate().fadeIn(delay: 600.ms).slideY(begin: 0.3),
-                    const SizedBox(height: 24),
+                    SizedBox(height: Responsive.isSmallDevice(context) ? 16 : 24),
                     CustomTextField(
                       controller: _passwordController,
                       label: 'Senha',
@@ -265,7 +266,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                     ).animate().fadeIn(delay: 1000.ms),
-                    const SizedBox(height: 32),
+                    SizedBox(height: Responsive.isSmallDevice(context) ? 24 : 32),
                     GradientButton(
                       text: 'Entrar',
                       onPressed: () async {
@@ -309,7 +310,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         }
                       },
                     ).animate().fadeIn(delay: 1200.ms).slideY(begin: 0.3),
-                    const SizedBox(height: 32),
+                    SizedBox(height: Responsive.isSmallDevice(context) ? 24 : 32),
                     Row(
                       children: [
                         const Expanded(child: Divider(color: Colors.white24)),
@@ -330,7 +331,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       children: [
                         Expanded(
                           child: Container(
-                            height: 56,
+                            height: OverflowConfig.buttonHeight(context),
                             decoration: BoxDecoration(
                               color: AppTheme.surfaceColor,
                               borderRadius: BorderRadius.circular(16),
@@ -347,7 +348,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         const SizedBox(width: 16),
                         Expanded(
                           child: Container(
-                            height: 56,
+                            height: OverflowConfig.buttonHeight(context),
                             decoration: BoxDecoration(
                               color: AppTheme.surfaceColor,
                               borderRadius: BorderRadius.circular(16),
@@ -363,7 +364,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ],
                     ).animate().fadeIn(delay: 1600.ms).slideY(begin: 0.3),
-                    const SizedBox(height: 32),
+                    SizedBox(height: Responsive.isSmallDevice(context) ? 24 : 32),
                     Center(
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -389,7 +390,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ],
                       ),
                     ).animate().fadeIn(delay: 1800.ms),
-                    const SizedBox(height: 40),
+                    SizedBox(height: Responsive.isSmallDevice(context) ? 30 : 40),
                   ],
                 ),
               ),
@@ -412,7 +413,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
-
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
   bool _acceptTerms = false;
@@ -421,7 +421,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
   void dispose() {
     _nameController.dispose();
     _emailController.dispose();
-
     _passwordController.dispose();
     _confirmPasswordController.dispose();
     super.dispose();
@@ -444,7 +443,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ),
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
+            padding: OverflowConfig.responsivePadding(context),
             child: SingleChildScrollView(
               child: Form(
                 key: _formKey,
@@ -460,7 +459,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     Text(
                       'Criar\nConta',
                       style: GoogleFonts.poppins(
-                        fontSize: 36,
+                        fontSize: Responsive.sp(context, 28),
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
                         height: 1.2,
@@ -470,11 +469,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     Text(
                       'Preencha os dados para criar sua conta',
                       style: GoogleFonts.poppins(
-                        fontSize: 16,
+                        fontSize: Responsive.sp(context, 14),
                         color: Colors.white.withOpacity(0.7),
                       ),
                     ).animate().fadeIn(delay: 400.ms).slideY(begin: 0.3),
-                    const SizedBox(height: 32),
+                    SizedBox(height: Responsive.isSmallDevice(context) ? 24 : 32),
                     CustomTextField(
                       controller: _nameController,
                       label: 'Nome completo',
@@ -482,7 +481,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       prefixIcon: FontAwesomeIcons.user,
                       validator: Validators.name,
                     ).animate().fadeIn(delay: 600.ms).slideY(begin: 0.3),
-                    const SizedBox(height: 20),
+                    SizedBox(height: Responsive.isSmallDevice(context) ? 16 : 20),
                     CustomTextField(
                       controller: _emailController,
                       label: 'E-mail',
@@ -491,8 +490,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       prefixIcon: FontAwesomeIcons.envelope,
                       validator: Validators.email,
                     ).animate().fadeIn(delay: 700.ms).slideY(begin: 0.3),
-                    const SizedBox(height: 20),
-
+                    SizedBox(height: Responsive.isSmallDevice(context) ? 16 : 20),
                     CustomTextField(
                       controller: _passwordController,
                       label: 'Senha',
@@ -501,7 +499,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       prefixIcon: FontAwesomeIcons.lock,
                       validator: Validators.password,
                     ).animate().fadeIn(delay: 900.ms).slideY(begin: 0.3),
-                    const SizedBox(height: 20),
+                    SizedBox(height: Responsive.isSmallDevice(context) ? 16 : 20),
                     CustomTextField(
                       controller: _confirmPasswordController,
                       label: 'Confirmar senha',
@@ -510,9 +508,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       prefixIcon: FontAwesomeIcons.lock,
                       validator: (value) => Validators.confirmPassword(value, _passwordController.text),
                     ).animate().fadeIn(delay: 1000.ms).slideY(begin: 0.3),
-                    const SizedBox(height: 24),
+                    SizedBox(height: Responsive.isSmallDevice(context) ? 16 : 24),
                     Container(
-                      padding: const EdgeInsets.all(16),
+                      padding: EdgeInsets.all(Responsive.isSmallDevice(context) ? 12 : 16),
                       decoration: BoxDecoration(
                         color: AppTheme.surfaceColor.withOpacity(0.5),
                         borderRadius: BorderRadius.circular(16),
@@ -541,14 +539,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               'Li e aceito os termos de uso e a política de privacidade',
                               style: GoogleFonts.poppins(
                                 color: Colors.white.withOpacity(0.8),
-                                fontSize: 14,
+                                fontSize: Responsive.sp(context, 12).clamp(11.0, 14.0),
                               ),
                             ),
                           ),
                         ],
                       ),
                     ).animate().fadeIn(delay: 1100.ms).slideY(begin: 0.3),
-                    const SizedBox(height: 32),
+                    SizedBox(height: Responsive.isSmallDevice(context) ? 24 : 32),
                     GradientButton(
                       text: 'Criar Conta',
                       onPressed: () async {
@@ -638,7 +636,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         ],
                       ),
                     ).animate().fadeIn(delay: 1400.ms),
-                    const SizedBox(height: 40),
+                    SizedBox(height: Responsive.isSmallDevice(context) ? 30 : 40),
                   ],
                 ),
               ),
@@ -684,19 +682,19 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         ),
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
+            padding: OverflowConfig.responsivePadding(context),
             child: SingleChildScrollView(
               child: Form(
                 key: _formKey,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SizedBox(height: 40),
+                    SizedBox(height: Responsive.isSmallDevice(context) ? 20 : 40),
                     IconButton(
                       onPressed: () => Navigator.pop(context),
                       icon: const FaIcon(FontAwesomeIcons.arrowLeft, color: Colors.white),
                     ).animate().fadeIn().slideX(begin: -0.3),
-                    const SizedBox(height: 40),
+                    SizedBox(height: Responsive.isSmallDevice(context) ? 20 : 40),
                     Container(
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
@@ -709,11 +707,11 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         size: 40,
                       ),
                     ).animate().fadeIn(delay: 200.ms).scale(),
-                    const SizedBox(height: 32),
+                    SizedBox(height: Responsive.isSmallDevice(context) ? 24 : 32),
                     Text(
                       'Esqueceu\nsua senha?',
                       style: GoogleFonts.poppins(
-                        fontSize: 36,
+                        fontSize: Responsive.sp(context, 28),
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
                         height: 1.2,
@@ -723,12 +721,12 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     Text(
                       'Não se preocupe! Informe seu e-mail e enviaremos um link para redefinir sua senha.',
                       style: GoogleFonts.poppins(
-                        fontSize: 16,
+                        fontSize: Responsive.sp(context, 14),
                         color: Colors.white.withOpacity(0.7),
                         height: 1.5,
                       ),
                     ).animate().fadeIn(delay: 600.ms).slideY(begin: 0.3),
-                    const SizedBox(height: 40),
+                    SizedBox(height: Responsive.isSmallDevice(context) ? 30 : 40),
                     CustomTextField(
                       controller: _emailController,
                       label: 'E-mail',
@@ -737,7 +735,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       prefixIcon: FontAwesomeIcons.envelope,
                       validator: Validators.email,
                     ).animate().fadeIn(delay: 800.ms).slideY(begin: 0.3),
-                    const SizedBox(height: 32),
+                    SizedBox(height: Responsive.isSmallDevice(context) ? 24 : 32),
                     GradientButton(
                       text: 'Enviar Link',
                       onPressed: () {
@@ -784,7 +782,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         ),
                       ),
                     ).animate().fadeIn(delay: 1200.ms),
-                    const SizedBox(height: 40),
+                    SizedBox(height: Responsive.isSmallDevice(context) ? 30 : 40),
                   ],
                 ),
               ),

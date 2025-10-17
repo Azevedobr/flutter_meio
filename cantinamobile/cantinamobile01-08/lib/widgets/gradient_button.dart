@@ -15,9 +15,13 @@ class GradientButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final buttonHeight = Responsive.isSmallDevice(context) 
+        ? Responsive.hp(context, 6) 
+        : Responsive.hp(context, 7);
+    
     return Container(
       width: double.infinity,
-      height: Responsive.hp(context, 7),
+      height: buttonHeight.clamp(48.0, 60.0),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         gradient: isOutlined
@@ -48,12 +52,13 @@ class GradientButton extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
+          padding: EdgeInsets.zero,
         ),
         child: Text(
           text,
           style: TextStyle(
             color: isOutlined ? const Color(0xFF6C63FF) : Colors.white,
-            fontSize: Responsive.sp(context, 18),
+            fontSize: Responsive.sp(context, 16).clamp(14.0, 18.0),
             fontWeight: FontWeight.w600,
           ),
         ),

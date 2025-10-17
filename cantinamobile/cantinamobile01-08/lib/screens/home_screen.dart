@@ -6,6 +6,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
 import '../theme/app_theme.dart';
 import '../utils/responsive.dart';
+import '../utils/overflow_config.dart';
 import '../models/cart_item.dart';
 import '../services/cart_service.dart';
 import '../providers/app_provider.dart';
@@ -224,7 +225,7 @@ class _HomeScreenState extends State<HomeScreen> {
               Text(
                 'FiebFood Cantina',
                 style: GoogleFonts.poppins(
-                  fontSize: 18,
+                  fontSize: Responsive.sp(context, 16).clamp(14.0, 18.0),
                   fontWeight: FontWeight.bold,
                   color: Colors.white,
                 ),
@@ -232,7 +233,7 @@ class _HomeScreenState extends State<HomeScreen> {
               Text(
                 'Alimentação Saudável',
                 style: GoogleFonts.poppins(
-                  fontSize: 12,
+                  fontSize: Responsive.sp(context, 10).clamp(10.0, 12.0),
                   color: Colors.white.withOpacity(0.7),
                 ),
               ),
@@ -346,8 +347,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildCategories() {
     return Container(
-      height: 80,
-      margin: const EdgeInsets.symmetric(vertical: 20),
+      height: Responsive.isSmallDevice(context) ? 70 : 80,
+      margin: EdgeInsets.symmetric(vertical: Responsive.isSmallDevice(context) ? 16 : 20),
       child: Listener(
         onPointerSignal: (pointerSignal) {
           if (pointerSignal is PointerScrollEvent) {
@@ -381,13 +382,13 @@ class _HomeScreenState extends State<HomeScreen> {
                   margin: EdgeInsets.only(
                     right: index == _categories.length - 1 ? 20 : 16,
                   ),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 28,
-                    vertical: 16,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: Responsive.isSmallDevice(context) ? 20 : 28,
+                    vertical: Responsive.isSmallDevice(context) ? 12 : 16,
                   ),
-                  constraints: const BoxConstraints(
-                    minWidth: 120,
-                    minHeight: 60,
+                  constraints: BoxConstraints(
+                    minWidth: Responsive.isSmallDevice(context) ? 100 : 120,
+                    minHeight: Responsive.isSmallDevice(context) ? 50 : 60,
                   ),
                   decoration: BoxDecoration(
                     gradient: isSelected
@@ -419,7 +420,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       style: GoogleFonts.poppins(
                         color: Colors.white,
                         fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                        fontSize: 16,
+                        fontSize: Responsive.sp(context, 14).clamp(12.0, 16.0),
                       ),
                       textAlign: TextAlign.center,
                     ),
@@ -490,9 +491,11 @@ class _HomeScreenState extends State<HomeScreen> {
       child: GridView.builder(
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: Responsive.isLargeDevice(context) ? 3 : 2,
-          childAspectRatio: Responsive.isLargeDevice(context) ? 0.9 : 0.8,
-          crossAxisSpacing: 16,
-          mainAxisSpacing: 16,
+          childAspectRatio: Responsive.isLargeDevice(context) 
+              ? 0.9 
+              : Responsive.isSmallDevice(context) ? 0.75 : 0.8,
+          crossAxisSpacing: Responsive.isSmallDevice(context) ? 12 : 16,
+          mainAxisSpacing: Responsive.isSmallDevice(context) ? 12 : 16,
         ),
         itemCount: products.length,
         itemBuilder: (context, index) {
@@ -534,7 +537,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 Expanded(
                   flex: 2,
                   child: Padding(
-                    padding: const EdgeInsets.all(12),
+                    padding: EdgeInsets.all(Responsive.isSmallDevice(context) ? 8 : 12),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -543,7 +546,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           style: GoogleFonts.poppins(
                             color: Colors.white,
                             fontWeight: FontWeight.w600,
-                            fontSize: 14,
+                            fontSize: Responsive.sp(context, 12).clamp(11.0, 14.0),
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -553,7 +556,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           product.descricao ?? '',
                           style: GoogleFonts.poppins(
                             color: Colors.white.withOpacity(0.6),
-                            fontSize: 11,
+                            fontSize: Responsive.sp(context, 10).clamp(9.0, 11.0),
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -567,7 +570,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               style: GoogleFonts.poppins(
                                 color: AppTheme.secondaryColor,
                                 fontWeight: FontWeight.bold,
-                                fontSize: 16,
+                                fontSize: Responsive.sp(context, 14).clamp(12.0, 16.0),
                               ),
                             ),
                             GestureDetector(
@@ -603,7 +606,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildBottomNav() {
     return Container(
-      height: 80,
+      height: Responsive.isSmallDevice(context) ? 70 : 80,
       decoration: BoxDecoration(
         color: AppTheme.surfaceColor,
         borderRadius: const BorderRadius.only(
@@ -664,7 +667,7 @@ class _HomeScreenState extends State<HomeScreen> {
           label,
           style: GoogleFonts.poppins(
             color: isSelected ? Colors.white : Colors.white54,
-            fontSize: 10,
+            fontSize: Responsive.sp(context, 9).clamp(8.0, 10.0),
             fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
           ),
         ),
@@ -692,14 +695,14 @@ class _HomeScreenState extends State<HomeScreen> {
             Container(
               width: 40,
               height: 4,
-              margin: const EdgeInsets.symmetric(vertical: 12),
+              margin: EdgeInsets.symmetric(vertical: Responsive.isSmallDevice(context) ? 8 : 12),
               decoration: BoxDecoration(
                 color: Colors.white.withOpacity(0.3),
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
             Padding(
-              padding: const EdgeInsets.all(20),
+              padding: OverflowConfig.responsivePadding(context),
               child: Column(
                 children: [
                   _buildDrawerItem(
@@ -744,35 +747,43 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildDrawerItem(IconData icon, String title, VoidCallback onTap) {
-    return ListTile(
-      leading: Container(
-        padding: const EdgeInsets.all(8),
-        decoration: BoxDecoration(
-          color: AppTheme.primaryColor.withOpacity(0.1),
-          borderRadius: BorderRadius.circular(8),
+    return Container(
+      margin: EdgeInsets.only(bottom: Responsive.isSmallDevice(context) ? 4 : 8),
+      child: ListTile(
+        contentPadding: EdgeInsets.symmetric(
+          horizontal: Responsive.isSmallDevice(context) ? 12 : 16,
+          vertical: Responsive.isSmallDevice(context) ? 4 : 8,
         ),
-        child: FaIcon(
-          icon,
-          color: AppTheme.primaryColor,
-          size: 18,
+        leading: Container(
+          padding: EdgeInsets.all(Responsive.isSmallDevice(context) ? 6 : 8),
+          decoration: BoxDecoration(
+            color: AppTheme.primaryColor.withOpacity(0.1),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: FaIcon(
+            icon,
+            color: AppTheme.primaryColor,
+            size: Responsive.isSmallDevice(context) ? 16 : 18,
+          ),
         ),
-      ),
-      title: Text(
-        title,
-        style: GoogleFonts.poppins(
-          color: Colors.white,
-          fontWeight: FontWeight.w500,
+        title: Text(
+          title,
+          style: GoogleFonts.poppins(
+            color: Colors.white,
+            fontWeight: FontWeight.w500,
+            fontSize: Responsive.sp(context, 14).clamp(12.0, 16.0),
+          ),
         ),
+        trailing: FaIcon(
+          FontAwesomeIcons.chevronRight,
+          color: Colors.white54,
+          size: Responsive.isSmallDevice(context) ? 12 : 14,
+        ),
+        onTap: () {
+          Navigator.pop(context);
+          onTap();
+        },
       ),
-      trailing: const FaIcon(
-        FontAwesomeIcons.chevronRight,
-        color: Colors.white54,
-        size: 14,
-      ),
-      onTap: () {
-        Navigator.pop(context);
-        onTap();
-      },
     );
   }
 
